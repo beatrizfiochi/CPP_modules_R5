@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 11:50:08 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/02/26 12:18:30 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/20 17:25:19 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,5 +108,5 @@ char const* Form::InvalidCopyAssignmentException :: what() const throw()
 
 char const* Form::FormAlreadySignException :: what() const throw()
 {
-    return ("form is already sign");
+    return ("form is already signed");
 }
