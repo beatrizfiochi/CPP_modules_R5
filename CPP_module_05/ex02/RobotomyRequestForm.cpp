@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 18:06:59 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/20 18:15:19 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/27 10:38:43 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,11 @@
 #include "RobotomyRequestForm.hpp"
 #include <iostream>
 #include <string>
+#include <cstdlib>
 
 /* --------------------Constructors-------------------- */
 
-RobotomyRequestForm::RobotomyRequestForm(void) 
+RobotomyRequestForm::RobotomyRequestForm(void)
     : AForm("Robotomy Request Form", 72, 45), _target("Not set target") {}
 
 RobotomyRequestForm::RobotomyRequestForm(std::string newTarget)
@@ -46,5 +47,9 @@ RobotomyRequestForm::~RobotomyRequestForm(void) {}
 
 void RobotomyRequestForm::executeAction(void) const
 {
-
+    std::cout << "Drrrrrrrrrrrr Drrrrrrrrrrrr Drrrrrrrrrrrr" << std::endl;
+    if (std::rand() % 2)
+        std::cout << this->_target << " has been robotomized successfully" <<std::endl;
+    else
+        std::cout << this->_target << "'s robotomy failed" << std::endl;
 }
