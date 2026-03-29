@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 10:50:40 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/27 11:07:46 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/29 15:09:47 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ int	main(void)
     srand(std::time(NULL)); //randomize robotomy at runtime
 
     Bureaucrat amanda("Amanda", 25);
-    ShrubberyCreationForm formA("Form A");
-    std::cout << "\n-----------------Shrubbery Creation Form-----------------"<< std::endl;
+    ShrubberyCreationForm formA("Form_A");
+    std::cout << "-----------------Shrubbery Creation Form-----------------"<< std::endl;
     try
     {
         std::cout << amanda;
@@ -39,7 +39,7 @@ int	main(void)
     }
 
     Bureaucrat	barb("Barb", 5);
-    std::cout << "\n-----------------Robotomy Request Form-----------------"<< std::endl;
+    std::cout << "-----------------Robotomy Request Form-----------------"<< std::endl;
     try
     {
         AForm *formPtr = new RobotomyRequestForm("Carol");
@@ -55,7 +55,7 @@ int	main(void)
         std::cout << "Exception caught in main: " << error.what() << std::endl;
     }
 
-    std::cout << "\n--Another Robotomy Request Form--"<< std::endl;
+    std::cout << "--Another Robotomy Request Form--"<< std::endl;
     RobotomyRequestForm	robotomy("Dani");
     try
     {
@@ -70,7 +70,7 @@ int	main(void)
     }
 
     PresidentialPardonForm pardon("Elisa");
-	std::cout << "\n-----------------Presidential Pardon Form-----------------"<< std::endl;
+	std::cout << "-----------------Presidential Pardon Form-----------------"<< std::endl;
 	try
 	{
 		std::cout << pardon;
