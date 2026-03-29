@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/25 10:53:42 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/20 17:34:16 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/29 17:30:03 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
     if (grade < 1)
         throw GradeTooHighException();
     else if (grade > 150)
-        throw GradeTooHighException();
+        throw GradeTooLowException();
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat &other) : _name(other._name), _grade(other._grade) {}

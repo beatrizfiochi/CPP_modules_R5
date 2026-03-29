@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/26 11:50:08 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/20 17:25:19 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/29 17:30:32 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ Form& Form::operator=(const Form& other)
 
 std::ostream &operator << (std::ostream &out, const Form &form)
 {
-    out << "From " << form.getName() << " was created with: \n"
+    out << "Form " << form.getName() << " was created with: \n"
         << "Grade to sign: " << form.getSignGrade() << "\n"
         << "Grade to execute: " << form.getExecuteGrade() << "\n"
         << "This form is signed: " << (form.getIsSigned() ? "true" : "false") << "\n";
