@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/29 14:09:53 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/29 14:46:48 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/29 15:19:34 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,16 +19,12 @@
 #include <string>
 #include <exception>
 
-/* --------------------Constructors-------------------- */
-
 Intern::Intern(void) {}
 
 Intern::Intern(const Intern &other)
 {
     *this = other;
 }
-
-/* --------------------Operators-------------------- */
 
 Intern& Intern::operator=(const Intern &other)
 {
@@ -37,43 +33,43 @@ Intern& Intern::operator=(const Intern &other)
     return (*this);
 }
 
-/* --------------------Destructor-------------------- */
-
 Intern::~Intern(void) {}
+        
+static AForm* createShrubberyCreationForm(std::string const &target)
+{
+    return (new ShrubberyCreationForm(target));
+}
 
-/* --------------------Member Functions-------------------- */
+static AForm* createRobotomyRequestForm(std::string const &target)
+{
+    return (new RobotomyRequestForm(target));
+}
+
+static AForm* createPresidentialPardonForm(std::string const &target)
+{
+    return (new PresidentialPardonForm(target));
+}
 
 AForm* Intern::makeForm(std::string formName, std::string target)
 {
-    int formId = -1;
-    std::string form[3] = {"shrubbery creation", "robotomy request", "presidential pardon"};
-    
+    std::string const name[3] =
+        {"shrubbery creation", "robotomy request", "presidential pardon"};
+    AForm* (*createForm[3])(std::string const&) = 
+        {&createShrubberyCreationForm, &createRobotomyRequestForm, &createPresidentialPardonForm};
+
     for (int i = 0; i < 3; i++)
     {
-        if (form[i] == formName)
+        if (name[i] == formName)
         {
-            formId = i;
-            break ;
+            std::cout << "Intern creates " << formName << " form." << std::endl;
+            return (createForm[i](target));
         }
     }
-    if (formId != -1)
-        std::cout << "Intern creates " << formName << std::endl;
-    switch (formId)
-    {
-        case 0:
-            return (new ShrubberyCreationForm(target));
-        case 1:
-            return (new RobotomyRequestForm(target));
-        case 2:
-            return (new PresidentialPardonForm(target));
-        default:
-            throw Intern::FormNameUnknown();
-    }
-}
 
-/* --------------------Exception Classes-------------------- */
+    throw FormNameUnknown();
+}
 
 char const* Intern::FormNameUnknown::what() const throw()
 {
-    return ("Error: Form name does not exist");
+    return ("Error: form name does not exist");
 }
