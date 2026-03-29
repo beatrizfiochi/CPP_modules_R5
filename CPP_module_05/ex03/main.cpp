@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/27 10:50:40 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/03/27 11:07:46 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/03/29 14:52:16 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,86 +15,65 @@
 #include "PresidentialPardonForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
+#include "Intern.hpp"
+#include <iostream>
+#include <string>
 #include <ctime>
 #include <bits/stdc++.h>
 
 int	main(void)
 {
-    srand(std::time(NULL)); //randomize robotomy at runtime
+	srand(time(NULL));
 
-    Bureaucrat amanda("Amanda", 25);
-    ShrubberyCreationForm formA("Form A");
-    std::cout << "\n-----------------Shrubbery Creation Form-----------------"<< std::endl;
-    try
-    {
-        std::cout << amanda;
-        std::cout << formA;
-        amanda.signForm(formA);
-        std::cout << formA;
-        amanda.executeForm(formA);
-    }
-    catch(const std::exception& error)
-    {
-        std::cout << "Exception Shrubbery Creation Form: " << error.what() << std::endl;
-    }
+	Bureaucrat a("Arnald", 1);
+	Intern noOne;
+	AForm* form1;
+	AForm* form2;
+	AForm* form3;
+	AForm* form4;
 
-    Bureaucrat	barb("Barb", 5);
-    std::cout << "\n-----------------Robotomy Request Form-----------------"<< std::endl;
-    try
-    {
-        AForm *formPtr = new RobotomyRequestForm("Carol");
-        std::cout << *formPtr;
-        barb.signForm(*formPtr);
-        std::cout << *formPtr;
-        formPtr->execute(barb);
-
-        delete formPtr;
-    }
-    catch (std::exception const& error)
-    {
-        std::cout << "Exception caught in main: " << error.what() << std::endl;
-    }
-
-    std::cout << "\n--Another Robotomy Request Form--"<< std::endl;
-    RobotomyRequestForm	robotomy("Dani");
-    try
-    {
-        std::cout << robotomy;
-        barb.signForm(robotomy);
-        std::cout << robotomy;
-        robotomy.execute(barb);
-    }
-    catch (std::exception const& error)
-    {
-        std::cout << "Exception caught in main: " << error.what() << std::endl;
-    }
-
-    PresidentialPardonForm pardon("Elisa");
-	std::cout << "\n-----------------Presidential Pardon Form-----------------"<< std::endl;
-	try
-	{
-		std::cout << pardon;
-		amanda.executeForm(pardon);
-		amanda.signForm(pardon);
-		std::cout << pardon;
-		amanda.executeForm(pardon);
+	std::cout << " ----- Intern Makes Forms ----- " << std::endl;
+	try {
+		form1 = noOne.makeForm("blablabla", "target");
+	} catch (std::exception& error) {
+		std::cout << error.what() << std::endl;
+		form1 = NULL;
 	}
-	catch (std::exception const& error)
-	{
-		std::cout << "Exception Amanda error: " << error.what() << std::endl;
+	std::cout << std::endl;
+
+	try {
+		form2 = noOne.makeForm("shrubbery creation", "shrub");
+		a.signForm(*form2);
+		a.executeForm(*form2);
+	} catch (std::exception& error) {
+		std::cout << error.what() << std::endl;
+		form2 = NULL;
+	}
+	std::cout << std::endl;
+
+	try {
+		form3 = noOne.makeForm("robotomy request", "robot");
+		a.signForm(*form3);
+		a.executeForm(*form3);
+	} catch (std::exception& error) {
+		std::cout << error.what() << std::endl;
+		form3 = NULL;
+	}
+	std::cout << std::endl;
+
+	try {
+		form4 = noOne.makeForm("presidential pardon", "pardon");
+		a.signForm(*form4);
+		a.executeForm(*form4);
+	} catch (std::exception& error) {
+		std::cout << error.what() << std::endl;
+		form4 = NULL;
 	}
 
-    try
-	{
-		std::cout << barb;
-		barb.signForm(pardon);
-		std::cout << pardon;
-		barb.executeForm(pardon);
-	}
-	catch (std::exception const& error)
-	{
-		std::cout << "Exception Barb error: " << error.what() << std::endl;
-	}
-
+    if (form1) delete form1;
+	if (form2) delete form2;
+	if (form3) delete form3;
+	if (form4) delete form4;
+    
 	return (0);
 }
