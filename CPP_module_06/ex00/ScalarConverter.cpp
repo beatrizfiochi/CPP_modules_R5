@@ -48,8 +48,15 @@ static bool isFloat(const std::string &str) {
     // returns  the converted floating point number as a value of type float
     //  or 0 if no valid conversion happens
 
-    if ()
+    if (str == "nanf" || str == "-inff" || str == "+inff" || str == "inff")
+        return true;
 
+    std::strtof(str.c_str(), &end);
+    if (*end == 'f' && *(end + 1) == '\0')
+        return true;
+
+
+    return false;
 }
 
 static bool isDouble(const std::string &str) {
