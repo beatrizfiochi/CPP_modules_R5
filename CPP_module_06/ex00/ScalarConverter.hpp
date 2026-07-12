@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 14:38:08 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/05/24 14:38:09 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/07/12 13:56:44 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ class ScalarConverter {
         ~ScalarConverter(void);
 
     public:
-        static void convert(const std::string &str)
-}
+        static void convert(const std::string &str);
+};
 
 #endif
