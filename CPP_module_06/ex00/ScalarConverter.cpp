@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 14:42:07 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/07/12 15:08:33 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/07/12 15:26:55 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <climits>
 #include <iomanip>
+#include <cmath>
 
 
 static bool isChar(const std::string &str) {
@@ -98,9 +99,11 @@ static void convertFromInt(int n) {
         else
             std::cout << "char: Non displayable\n";
     } else
-        std::cout << "char: impossible" << "\n";
+        std::cout << "char: impossible\n";
         
     std::cout << "int: " << n << "\n";
+
+    std::cout << std::fixed << std::setprecision(1);
     std::cout << "float: " << static_cast<float>(n) << "f\n";
     std::cout << "double: " << static_cast<double>(n) << "\n";
 }
@@ -114,11 +117,35 @@ static void convertFromDecimal(double fd) {
         else
             std::cout << "char: Non displayable\n";        
     } else
-        std::cout << "char: impossible" << "\n";
+        std::cout << "char: impossible\n";
 
-    if (std::isinf(fd) || )
+    if (std::isinf(fd) || std::isnan(fd) || fd < static_cast<double>(INT_MIN) || fd > static_cast<double>(INT_MAX))
+        std::cout << "int: impossible\n";
+    else 
+        std::cout << "int: " << static_cast<int>(fd) << "\n";
+    
+    std::cout << std::fixed << std::setprecision(1);
+    std::cout << "float: " << static_cast<float>(fd) << "f\n";
+    std::cout << "double: " << fd << "\n";
 }
 
 void ScalarConverter::convert(const std::string &str) {
+    if (isChar(str))
+        convertFromChar(str[0]);
+    else if (isInt(str)) {
+        int n = std::atoi(str.c_str());
+        convertFromInt(n);
+    } else if (isFloat(str)) {
+        std::string tmp = str;
+        tmp.erase(tmp.length() - 1);
 
+        double fd = std::strtod(tmp.c_str(), NULL);
+        convertFromDecimal(fd);
+    } else if (isDouble(str)) {
+        std::string tmp = str;
+        double fd = std::strtod(tmp.c_str(), NULL);
+        convertFromDecimal(fd);
+    }
+    else
+        std::cout << "Error: invalid input\n";
 }
