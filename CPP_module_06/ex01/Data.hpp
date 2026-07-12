@@ -18,7 +18,10 @@
 
 class Data {
     public:
+        Data(void);
         Data(std::string firstName, std::string lastName, std::string email, int age);
+        Data(const Data &other);
+        Data& operator = (const Data &other);
         ~Data(void);
 
         void print() const;
@@ -27,10 +30,6 @@ class Data {
         std::string _lastName;
         std::string _email;
         int _age;
-    
-        Data(void);
-        Data(const Data &other);
-        Data& operator = (const Data &other);
 };
 
 #endif
