@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/24 14:42:07 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/07/12 15:26:55 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/07/12 15:50:51 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static bool isInt(const std::string &str) {
     // c_str() returns a \0 terminated pointer to the char array storage of the string
 
     n = std::strtol(str.c_str(), &end, 10);
-    if (*end == '\0' && n >= INT_MIN && n <= INT_MAX)
+    if (!str.empty() && *end == '\0' && n >= INT_MIN && n <= INT_MAX)
         return true;
     return false;
 }
@@ -66,11 +66,11 @@ static bool isDouble(const std::string &str) {
     if (str == "nan" || str == "-inf" || str == "+inf" || str == "inf")
         return true;
 
-    std::strtof(str.c_str(), &end);
-    if (*end == '\0')
+    std::strtod(str.c_str(), &end);
+    if (!str.empty() && *end == '\0')
         return true;
 
-    return false;    
+    return false;
 }
 
 static void convertFromChar(char c) {
@@ -109,20 +109,25 @@ static void convertFromInt(int n) {
 }
 
 static void convertFromDecimal(double fd) {
-    int tmp = static_cast<int>(fd);
+    bool outOfIntRange = std::isinf(fd) || std::isnan(fd)
+        || fd < static_cast<double>(INT_MIN) || fd > static_cast<double>(INT_MAX);
 
-    if (tmp >= 0 && tmp <= 127) {
-        if (std::isprint(tmp)) 
-            std::cout << "char: '" << static_cast<char>(tmp) << "'\n";            
-        else
-            std::cout << "char: Non displayable\n";        
-    } else
+    if (outOfIntRange) {
         std::cout << "char: impossible\n";
-
-    if (std::isinf(fd) || std::isnan(fd) || fd < static_cast<double>(INT_MIN) || fd > static_cast<double>(INT_MAX))
         std::cout << "int: impossible\n";
-    else 
-        std::cout << "int: " << static_cast<int>(fd) << "\n";
+    } else {
+        int tmp = static_cast<int>(fd);
+
+        if (tmp >= 0 && tmp <= 127) {
+            if (std::isprint(tmp))
+                std::cout << "char: '" << static_cast<char>(tmp) << "'\n";
+            else
+                std::cout << "char: Non displayable\n";
+        } else
+            std::cout << "char: impossible\n";
+
+        std::cout << "int: " << tmp << "\n";
+    }
     
     std::cout << std::fixed << std::setprecision(1);
     std::cout << "float: " << static_cast<float>(fd) << "f\n";
