@@ -14,6 +14,7 @@
 # define ITER_HPP
 
 # include <iostream>
+# include <cstddef>
 
 template <typename T, typename F>
 void iter(T *array, std::size_t const length, F f) {
