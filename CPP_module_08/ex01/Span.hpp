@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 18:15:18 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/08/20 18:47:11 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/08/20 18:50:44 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ class Span {
         template <typename T> void addNumber(T begin, T end) {
             unsigned int sizeToAdd = std::distance(begin, end);
             if (storage.size() + sizeToAdd > N)
-                throw std::runtime_error("Error: not enough dpace on span");
+                throw std::runtime_error("Error: not enough space on span");
             storage.insert(storage.end(), begin, end);
         }
 };
