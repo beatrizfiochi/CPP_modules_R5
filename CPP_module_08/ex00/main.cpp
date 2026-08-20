@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 12:07:18 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/08/20 18:04:59 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/08/20 18:29:27 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <list>
 #include <iostream>
 
-int main () {
+int main (void) {
 	std::cout << "-------Testing with Vector-------" << std::endl;
 	std::vector<int> nbrs;
 	for (int i = 0; i < 10; i++)
