@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 18:15:21 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/08/20 18:46:08 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/08/23 15:53:37 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,12 @@ Span::Span(void): N(0) {}
 
 Span::Span(unsigned int nbr): N(nbr) {}
 
-Span::Span(const Span& other): N(other.N) {
-    for(size_t i = 0; other.storage.size(); i++)
-        this->storage[i] = other.storage[i];
-}
+Span::Span(const Span& other): N(other.N), storage(other.storage) {}
 
 Span& Span::operator = (const Span& other) {
     if (this != &other) {
         this->N = other.N;
-        for (size_t i = 0; other.storage.size(); i++)
-            this->storage[i] = other.storage[i];
+        this->storage = other.storage;
     }
     return (*this);
 }
