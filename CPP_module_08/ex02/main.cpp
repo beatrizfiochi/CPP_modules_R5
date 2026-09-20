@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:12:51 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/09/20 11:28:39 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/09/20 11:45:23 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,10 +141,6 @@ void subjectTest(void) {
 	mstack.push(0);
 	MutantStack<int>::iterator it = mstack.begin();
 	MutantStack<int>::iterator ite = mstack.end();
-	std::cout << "\nFirst element: " << std::endl;
-	std::cout << *it << std::endl;
-	std::cout << "\nLast element: " << std::endl;
-	std::cout << *ite  << std::endl;
 	++it;
 	--it;
 	std::cout << "\nIterate whole stack: " << std::endl;
