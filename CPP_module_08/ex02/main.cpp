@@ -6,12 +6,13 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:12:51 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/09/20 11:45:23 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/09/20 11:47:53 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "MutantStack.hpp"
 #include <list>
+#include <string>
 
 void subjectTest(void);
 
