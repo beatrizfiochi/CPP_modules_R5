@@ -6,7 +6,7 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:09:26 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/12/10 22:51:12 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:03:08 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 
 BitcoinExchange::BitcoinExchange(void) : exchange_rates() {}
 
+// Loads the database once, when the object is created
 BitcoinExchange::BitcoinExchange(const std::string &dataFile) {
     load_data(dataFile);
 }
@@ -33,6 +34,8 @@ BitcoinExchange &BitcoinExchange::operator = (const BitcoinExchange &other) {
 
 BitcoinExchange::~BitcoinExchange(void) {}
 
+// Reads the input file line by line
+// The try/catch is INSIDE the loop: a bad line prints "Error: ..." and the next lines are still processed
 void BitcoinExchange::process_file(const std::string &inputFile) const {
     std::ifstream file(inputFile.c_str());
     if (!file.is_open())
@@ -42,6 +45,7 @@ void BitcoinExchange::process_file(const std::string &inputFile) const {
     std::string line;
     while (std::getline(file, line)) {
         count_line++;
+        // Skip the header line
         if (line == "date | value")
             continue;
         try {
@@ -54,6 +58,7 @@ void BitcoinExchange::process_file(const std::string &inputFile) const {
         throw std::runtime_error(inputFile + " is empty or unreadable.");
 }
 
+// Builds "message + number" (C++98 has no std::to_string)
 static std::string to_string_msg(const std::string &message, int number)
 {
     std::ostringstream stream;
@@ -61,6 +66,8 @@ static std::string to_string_msg(const std::string &message, int number)
     return stream.str();
 }
 
+// Converts text to double. Returns false if it is not a number
+// or if something is left after it (e.g. "47115.93abc")
 static bool parse_double(const std::string &text, double &result)
 {
     std::istringstream stream(text);
@@ -77,6 +84,8 @@ static bool parse_double(const std::string &text, double &result)
     return true;
 }
 
+// Reads data.csv into the map. Any problem in the database stops the program
+// (exception), because without a valid database no line can be answered
 void BitcoinExchange::load_data(const std::string &dataFile) {
     std::ifstream data_base(dataFile.c_str());
     if (!data_base.is_open())
@@ -90,10 +99,12 @@ void BitcoinExchange::load_data(const std::string &dataFile) {
         throw std::runtime_error(dataFile + " has an invalid header.");
     }
 
+    // Line counter for the error messages (line 1 is the header)
     int count_line = 1;
     while (std::getline(data_base, line)) {
         count_line++;
 
+        // Split "date,rate" at the comma
         size_t position = line.find(',');
 
         if (position == std::string::npos)
@@ -119,7 +130,10 @@ void BitcoinExchange::load_data(const std::string &dataFile) {
         throw std::runtime_error("data base is empty.");
 }
 
+// Handles one line "date | value": validates it, finds the rate and prints the result
+// Every error is an exception, caught in process_file
 void BitcoinExchange::process_line(const std::string &line) const {
+    // Split at " | " (by position, so short lines like "2011-1-3 | 3" do not break substr)
     size_t position = line.find(" | ");
     if (position == std::string::npos)
         throw std::runtime_error("bad input => " + line);
@@ -137,17 +151,21 @@ void BitcoinExchange::process_line(const std::string &line) const {
     std::cout << date << " => " << amount << " = " << exchange_rate * amount << std::endl;
 }
 
+// Leap year: divisible by 4 but not by 100, or divisible by 400
 static bool is_leap(int year) {
     return ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0));
 }
 
+// Accepts only a real date in the format YYYY-MM-DD
 bool BitcoinExchange::is_valid_date(const std::string &date) {
+    // Format: exactly 10 characters, '-' at positions 4 and 7, digits everywhere else
     if (date.size() != 10)
         return false;
 
     if (date[4] != '-' || date[7] != '-')
         return false;
 
+    // unsigned char cast: isdigit with a negative char is undefined behavior
     for (int i = 0; i <= 9; i++) {
         if (i == 4 || i == 7)
             continue;
@@ -155,6 +173,7 @@ bool BitcoinExchange::is_valid_date(const std::string &date) {
             return false;
     }
 
+    // Convert year, month and day to int
     std::string year_text = date.substr(0, 4);
     std::string month_text = date.substr(5, 2);
     std::string day_text = date.substr(8, 2);
@@ -171,6 +190,7 @@ bool BitcoinExchange::is_valid_date(const std::string &date) {
     int day;
     stream_d >> day;
 
+    // The date must exist: month 1-12, day within the month (February 29 only in leap years)
     if (month < 1 || month > 12)
         return false;
 
@@ -185,6 +205,9 @@ bool BitcoinExchange::is_valid_date(const std::string &date) {
     return true;
 }
 
+// Validates the amount: a double or positive integer between 0 and 1000.
+// Only digits, '.' and '-' are allowed ("1e3" and "+5" are rejected here)
+// '-' is allowed so that "-1" reaches the "not a positive number." message
 double BitcoinExchange::convert_valid_value(const std::string &value) {
     if (value.find_first_not_of("0123456789.-") != std::string::npos)
         throw std::runtime_error("bad input => " + value);
@@ -203,6 +226,9 @@ double BitcoinExchange::convert_valid_value(const std::string &value) {
     return amount;
 }
 
+// Returns the rate of the date, or of the closest LOWER date
+// upper_bound = first date AFTER 'date'; one step back (--it) = the date itself or the closest lower one
+// If upper_bound is begin(), there is no lower date (e.g. 1500-01-01): --it would be undefined behavior
 double BitcoinExchange::search(const std::string &date) const {
     std::map<std::string, double>::const_iterator it = exchange_rates.upper_bound(date);
     if (it == exchange_rates.begin())

@@ -6,15 +6,17 @@
 /*   By: bfiochi- <bfiochi-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:09:19 by bfiochi-          #+#    #+#             */
-/*   Updated: 2026/12/10 22:54:21 by bfiochi-         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:04:11 by bfiochi-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "BitcoinExchange.hpp"
 #include <iostream>
 #include <iomanip>
+#include <exception>
 
 int main(int argc, char **argv) {
+    // 10 digits = 8 integer digits + 2 decimals
     std::cout << std::setprecision(10);
 
     if (argc != 2) {
