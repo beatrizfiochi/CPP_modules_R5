@@ -29,7 +29,6 @@ class RPN {
     private:
         std::stack<int, std::list<int> > operands;
 
-        static bool is_valid_format(const std::string &input);
         static bool is_op(char c);
         void apply_operator(char op);
 };

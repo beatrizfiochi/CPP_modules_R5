@@ -14,6 +14,7 @@
 #include <cctype>
 #include <stdexcept>
 #include <climits>
+#include <sstream>
 
 // The overflow check computes in long and compares with INT_MIN/INT_MAX
 // That only works if long is bigger than int: otherwise, stop at compile time
@@ -38,17 +39,20 @@ int RPN::calculate(const std::string &input) {
     // Reset: std::stack has no clear(), so assign an empty stack.
     operands = std::stack<int, std::list<int> >();
 
-    // format.
-    if (!is_valid_format(input))
-        throw std::runtime_error("Error");
+    // validate format
+    std::istringstream stream(input);
+    std::string token;
+    while (stream >> token) {
+        if (token.size() != 1)
+            throw std::runtime_error("Error");
 
-    // Tokens are at even indexes (odd indexes are spaces)
-    for (size_t i = 0; i < input.size(); i += 2) {
-        char c = input[i];
+        char c = token[0];
         if (std::isdigit(static_cast<unsigned char>(c)))
             operands.push(c - '0');
-        else
+        else if (is_op(c))
             apply_operator(c);
+        else
+            throw std::runtime_error("Error");
     }
 
     // exactly 1 number must remain ("1 2" leaves 2 -> Error).
@@ -57,27 +61,6 @@ int RPN::calculate(const std::string &input) {
         throw std::runtime_error("Error");
 
     return operands.top();
-}
-
-// Format: single-character tokens separated by exactly one space,
-// no spaces at the start or the end
-// the size is always odd
-// (this also rejects the empty string and extra spaces like "1  2 +")
-// Even index = digit or operator; odd index = space
-bool RPN::is_valid_format(const std::string &input) {
-    if (input.size() % 2 == 0)
-        return false;
-
-    for (size_t i = 0; i < input.size(); i++) {
-        if (i % 2 == 0) {
-            if (!std::isdigit(static_cast<unsigned char>(input[i])) && !is_op(input[i]))
-                return false;
-        } else {
-            if (input[i] != ' ')
-                return false;
-        }
-    }
-    return true;
 }
 
 bool RPN::is_op(char c) {

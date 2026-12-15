@@ -14,14 +14,10 @@
 #include <stdexcept>
 #include <sstream>
 #include <iostream>
-#include <sys/time.h>
+#include <ctime>
 
-// gettimeofday (POSIX) gives seconds + microseconds -> combined into one value in microseconds
 static double now_micros() {
-    struct timeval tv;
-
-    gettimeofday(&tv, NULL);
-    return (static_cast<double>(tv.tv_sec) * 1000000.0) + static_cast<double>(tv.tv_usec);
+    return (static_cast<double>(std::clock()) * 1000000.0) / CLOCKS_PER_SEC;
 }
 
 PmergeMe::PmergeMe(void) : original(), vector_chain(), deque_chain(), micros_vec(0), micros_deq(0) {}
